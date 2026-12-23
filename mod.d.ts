@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2025 The Stdlib Authors.
@@ -16,19 +16,11 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
 
-// MODULES //
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
 
-var numelDimension = require( '@stdlib/ndarray-base-numel-dimension' );
-var getStride = require( '@stdlib/ndarray-base-stride' );
-var getOffset = require( '@stdlib/ndarray-base-offset' );
-var getData = require( '@stdlib/ndarray-base-data-buffer' );
-var ndarraylike2scalar = require( '@stdlib/ndarray-base-ndarraylike2scalar' );
-var strided = require( '@stdlib/blas-ext-base-dcusumpw' ).ndarray;
-
-
-// MAIN //
+import { float64ndarray } from '@stdlib/types/ndarray';
 
 /**
 * Computes the cumulative sum of a one-dimensional double-precision floating-point ndarray using pairwise summation.
@@ -41,8 +33,8 @@ var strided = require( '@stdlib/blas-ext-base-dcusumpw' ).ndarray;
 *     -   a one-dimensional output ndarray.
 *     -   a zero-dimensional ndarray containing the initial sum.
 *
-* @param {ArrayLikeObject<Object>} arrays - array-like object containing ndarrays
-* @returns {Object} output ndarray
+* @param arrays - array-like object containing ndarrays
+* @returns output ndarray
 *
 * @example
 * var Float64Vector = require( '@stdlib/ndarray-vector-float64' );
@@ -59,15 +51,9 @@ var strided = require( '@stdlib/blas-ext-base-dcusumpw' ).ndarray;
 * var bool = ( z === y );
 * // returns true
 */
-function dcusumpw( arrays ) {
-	var x = arrays[ 0 ];
-	var y = arrays[ 1 ];
-	var v = ndarraylike2scalar( arrays[ 2 ] );
-	strided( numelDimension( x, 0 ), v, getData( x ), getStride( x, 0 ), getOffset( x ), getData( y ), getStride( y, 0 ), getOffset( y ) ); // eslint-disable-line max-len
-	return y;
-}
+declare function dcusumpw( arrays: [ float64ndarray, float64ndarray, float64ndarray ] ): float64ndarray;
 
 
 // EXPORTS //
 
-module.exports = dcusumpw;
+export = dcusumpw;
